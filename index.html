@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cancel Your Free Trial (Good Luck) — ROCKSPA PRO™</title>
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM & CORPORATE SaaS PASTEL THEME
+       Zero external dependencies — works flawlessly offline at live events.
+       ========================================================================= */
+    :root {
+      --bg-a: #f4f7ff;
+      --bg-b: #f7f0ff;
+      --bg-c: #eefaf6;
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --border: #e4e9f5;
+      --border-strong: #cdd6ea;
+      --text: #1c2333;
+      --text-muted: #5f6c85;
+      --text-faint: #98a2b3;
+      --primary: #5b6cf9;
+      --primary-dark: #4556e3;
+      --accent-mint: #10b981;
+      --accent-mint-dark: #059669;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-red-dark: #dc2626;
+      --accent-pink: #ec4899;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 20px 55px rgba(45, 58, 120, 0.10), 0 4px 14px rgba(45, 58, 120, 0.05);
+      --shadow-soft: 0 8px 24px rgba(45, 58, 120, 0.08);
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(167, 243, 208, 0.45), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(221, 214, 254, 0.55), transparent 40%),
+        radial-gradient(circle at 76% 88%, rgba(191, 219, 254, 0.5), transparent 42%),
+        linear-gradient(135deg, var(--bg-a), var(--bg-b) 52%, var(--bg-c));
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    body.shake-sm {
+      animation: shakeSm 0.36s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    body.shake-lg {
+      animation: shakeLg 0.55s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    body.horror-tint::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle, transparent 40%, rgba(239, 68, 68, 0.28) 100%);
+      animation: flashTint 0.5s ease-out forwards;
+      z-index: 900;
+    }
+
+    @keyframes shakeSm {
+      10%, 90% { transform: translate3d(-3px, 0, 0) rotate(-0.3deg); }
+      20%, 80% { transform: translate3d(5px, -2px, 0) rotate(0.4deg); }
+      30%, 50%, 70% { transform: translate3d(-6px, 2px, 0) rotate(-0.5deg); }
+      40%, 60% { transform: translate3d(6px, -1px, 0) rotate(0.5deg); }
+    }
+
+    @keyframes shakeLg {
+      10%, 90% { transform: translate3d(-6px, 2px, 0) rotate(-0.8deg); }
+      20%, 80% { transform: translate3d(9px, -4px, 0) rotate(0.9deg); }
+      30%, 50%, 70% { transform: translate3d(-11px, 4px, 0) rotate(-1.1deg); }
+      40%, 60% { transform: translate3d(11px, -3px, 0) rotate(1.1deg); }
+    }
+
+    @keyframes flashTint {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 950;
+    }
+
+    /* =========================================================================
+       PERSISTENT TOP HUD BAR
+       ========================================================================= */
+    .hud-bar {
+      position: sticky;
+      top: 0;
+      z-index: 400;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(45, 58, 120, 0.06);
+      flex-wrap: wrap;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 170px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #ec4899);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 6px 14px rgba(99, 102, 241, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hud-metrics {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .hud-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.2s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .hud-pill.bump {
+      animation: pillBump 0.38s cubic-bezier(.17,.89,.32,1.49);
+    }
+
+    @keyframes pillBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18); background: #fee2e2; border-color: #f87171; }
+      100% { transform: scale(1); }
+    }
+
+    .hud-label {
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .timer-value {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      min-width: 82px;
+      text-align: right;
+    }
+
+    .gullibility-value {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-red);
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Patience meter with SVG crack overlay */
+    .patience-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .patience-track {
+      position: relative;
+      width: 120px;
+      height: 15px;
+      border-radius: 999px;
+      background: #e9edf7;
+      overflow: hidden;
+      border: 1px solid #d7dfef;
+    }
+
+    .patience-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.35s cubic-bezier(.22,1,.36,1), background 0.35s ease;
+    }
+
+    .patience-cracks {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .patience-cracks path {
+      stroke: #1f0909;
+      stroke-width: 1.5;
+      fill: none;
+      stroke-linecap: round;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .patience-status {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #059669;
+      min-width: 68px;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: translateY(0);
+    }
+
+    .icon-btn.muted {
+      color: var(--text-muted);
+      background: #f3f4f8;
+    }
+
+    /* Stage progress strip */
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px 0;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .stage-dot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+
+    .stage-dot.active {
+      color: #fff;
+      background: linear-gradient(135deg, #5b6cf9, #8b5cf6);
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(91, 108, 249, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .stage-dot.done {
+      color: #047857;
+      background: #d1fae5;
+      border-color: #a7f3d0;
+    }
+
+    /* =========================================================================
+       MAIN CONTAINER & CARDS
+       ========================================================================= */
+    .app-shell {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 18px 18px 56px;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 30px 34px;
+      position: relative;
+      overflow: hidden;
+      animation: cardEnter 0.38s cubic-bezier(.22,1,.36,1);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .stage-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .stage-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    .stage-subtitle {
+      margin: 0 0 22px;
+      font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Trust badges row */
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .trust-badge.purple {
+      background: #faf5ff;
+      border-color: #e9d5ff;
+      color: #6b21a8;
+    }
+
+    .trust-badge.blue {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    /* Live subscription banner */
+    .plan-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #f8faff, #f3efff);
+      border: 1px solid #dfe6fb;
+      margin-bottom: 22px;
+    }
+
+    .plan-name {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .plan-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #10b981;
+      color: #fff;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .plan-tag.diamond {
+      background: linear-gradient(135deg, #06b6d4, #6366f1);
+    }
+
+    .plan-tag.cosmic {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    }
+
+    .plan-price {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .plan-price span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Perk mini-grid */
+    .perk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .perk-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .perk-item strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .perk-item span {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 24px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease, background 0.2s ease;
+      user-select: none;
+    }
+
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.03); }
+    .btn:active { transform: translateY(1px) scale(0.99); }
+
+    .btn-green-trap {
+      width: 100%;
+      padding: 20px 26px;
+      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      color: #fff;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.35);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-grey-huge {
+      width: 100%;
+      padding: 19px 24px;
+      font-size: clamp(0.96rem, 1.9vw, 1.12rem);
+      color: #374151;
+      background: linear-gradient(180deg, #e5e7eb, #d1d5db);
+      border: 1px solid #c3c8d2;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #5b6cf9, #7c3aed);
+      box-shadow: 0 10px 22px rgba(91, 108, 249, 0.3);
+    }
+
+    .btn-danger {
+      color: #fff;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 10px 22px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-success {
+      color: #fff;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 10px 22px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-outline {
+      color: var(--text);
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .stage1-stack {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stage1-footer {
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 14px;
+      font-size: 11px;
+      line-height: 1.65;
+      color: #aeb5c4;
+      text-align: center;
+    }
+
+    /* Microscopic, low-contrast real cancel link buried in Privacy Policy */
+    .secret-cancel-link {
+      color: #c2c7d1;
+      font-size: 10.5px;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 2px 3px;
+      border-radius: 4px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .secret-cancel-link:hover,
+    .secret-cancel-link:focus-visible {
+      color: #7b8498;
+      text-decoration: underline;
+      background: #f3f5fa;
+      outline: none;
+    }
+
+    /* Inline roast/feedback banner */
+    .feedback-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      animation: cardEnter 0.25s ease;
+    }
+
+    .feedback-note.show {
+      display: flex;
+    }
+
+    .feedback-note.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .feedback-note.info {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #3730a3;
+    }
+
+    .feedback-note.good {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    /* =========================================================================
+       STAGE 2: EVASIVE SURVEY
+       ========================================================================= */
+    .survey-options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .radio-card:hover {
+      border-color: #a5b4fc;
+      background: #f5f7ff;
+    }
+
+    .radio-card.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+      box-shadow: 0 0 0 3px rgba(91, 108, 249, 0.12);
+    }
+
+    .radio-card input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .evasive-arena {
+      position: relative;
+      height: 176px;
+      border-radius: 16px;
+      border: 1.5px dashed var(--border-strong);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(241, 245, 255, 0.7),
+          rgba(241, 245, 255, 0.7) 12px,
+          rgba(255, 255, 255, 0.9) 12px,
+          rgba(255, 255, 255, 0.9) 24px
+        );
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .arena-hint {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .dodge-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: left 0.22s cubic-bezier(.34,1.56,.64,1), top 0.22s cubic-bezier(.34,1.56,.64,1), transform 0.15s ease, background 0.2s ease;
+      white-space: nowrap;
+      padding: 13px 22px;
+      font-size: 15px;
+      z-index: 5;
+    }
+
+    .dodge-btn.tired {
+      background: linear-gradient(135deg, #64748b, #475569);
+      box-shadow: 0 8px 18px rgba(71, 85, 105, 0.28);
+    }
+
+    /* =========================================================================
+       STAGE 3: HOLD TO CONFIRM + GUILT-TRIP POPUP
+       ========================================================================= */
+    .crossed-joke {
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #f9fafb;
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+    }
+
+    .crossed-joke s {
+      color: #9ca3af;
+    }
+
+    .hold-zone {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+      padding: 20px 12px 10px;
+    }
+
+    .hold-btn {
+      position: relative;
+      width: min(100%, 440px);
+      height: 76px;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      background: #f1f5f9;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.10);
+      transition: transform 0.1s ease, border-color 0.2s ease;
+    }
+
+    .hold-btn.holding {
+      transform: scale(0.985);
+      border-color: #ef4444;
+      animation: holdTremble 0.14s infinite linear;
+    }
+
+    @keyframes holdTremble {
+      0% { transform: scale(0.985) translate(0, 0); }
+      25% { transform: scale(0.985) translate(-1px, 1px); }
+      50% { transform: scale(0.985) translate(1px, -1px); }
+      75% { transform: scale(0.985) translate(-1px, -1px); }
+      100% { transform: scale(0.985) translate(1px, 1px); }
+    }
+
+    .hold-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, #fb7185, #ef4444, #dc2626);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hold-text {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 100%;
+      padding: 0 16px;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .hold-btn.holding .hold-text {
+      color: #111827;
+    }
+
+    .hold-btn.half-filled .hold-text {
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .hold-caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Slide-in guilt-trip popup (deliberately positioned NOT over the hold button center so it's fair!) */
+    .guilt-popup {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: min(340px, calc(100vw - 32px));
+      background: linear-gradient(135deg, #fff7ed, #fef3c7);
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 22px 48px rgba(120, 53, 15, 0.25);
+      z-index: 520;
+      transform: translateX(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.36s cubic-bezier(.17,.89,.32,1.25), opacity 0.25s ease;
+    }
+
+    .guilt-popup.show {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .guilt-popup h4 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: #92400e;
+      font-weight: 900;
+    }
+
+    .guilt-popup p {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: #78350f;
+      line-height: 1.4;
+    }
+
+    /* =========================================================================
+       STAGE 4: CURSED DROPDOWN / YEAR STEPPER + TOOLTIP EASTER EGG
+       ========================================================================= */
+    .cursed-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .field-box {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      position: relative;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .valid-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .valid-pill.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* Tooltip with hidden "Jump to 2005" Easter egg */
+    .tip-trigger {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 900;
+      border: none;
+      cursor: help;
+      padding: 0;
+    }
+
+    .tip-popover {
+      position: absolute;
+      left: 0;
+      top: 28px;
+      width: 240px;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.45;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+      z-index: 60;
+      display: none;
+    }
+
+    .tip-popover.open {
+      display: block;
+    }
+
+    .easter-link {
+      color: #93c5fd;
+      text-decoration: underline;
+      font-weight: 700;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+    }
+
+    .easter-link:hover {
+      color: #bfdbfe;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.1s ease;
+    }
+
+    .step-btn:hover {
+      background: #eef2ff;
+      border-color: var(--primary);
+    }
+
+    .step-btn:active {
+      transform: scale(0.94);
+    }
+
+    .year-display {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 900;
+      min-width: 96px;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+
+    /* Comically tiny hidden scrollbar year picker */
+    .tiny-scroll-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .tiny-year-scroll {
+      height: 26px;
+      flex: 1;
+      overflow-y: scroll;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #fff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-align: center;
+      scroll-snap-type: y mandatory;
+    }
+
+    .tiny-year-scroll div {
+      height: 24px;
+      line-height: 24px;
+      scroll-snap-align: start;
+      cursor: pointer;
+    }
+
+    .tiny-year-scroll div:hover {
+      background: #eef2ff;
+      font-weight: 800;
+    }
+
+    .mohs-readout {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .mohs-name {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* =========================================================================
+       STAGE 5: FINAL BOSS MODAL
+       ========================================================================= */
+    .boss-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      z-index: 600;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .boss-modal {
+      position: relative;
+      width: min(560px, 100%);
+      background: #fff;
+      border-radius: 26px;
+      padding: 30px 28px 46px;
+      text-align: center;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+      border: 4px solid #ef4444;
+      animation: bossSpinIn 0.65s cubic-bezier(.17,.89,.32,1.25);
+    }
+
+    .boss-modal.panic-spin {
+      animation: panicSpin 0.5s ease-in-out;
+    }
+
+    @keyframes bossSpinIn {
+      0% { opacity: 0; transform: scale(0.35) rotate(-540deg); }
+      70% { opacity: 1; transform: scale(1.04) rotate(8deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes panicSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      30% { transform: rotate(-6deg) scale(0.96); }
+      60% { transform: rotate(6deg) scale(1.03); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .boss-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .spinner-badge {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: conic-gradient(#ef4444, #f59e0b, #10b981, #6366f1, #ec4899, #ef4444);
+      display: grid;
+      place-items: center;
+      animation: slowSpin 3.6s linear infinite;
+      box-shadow: 0 10px 24px rgba(239, 68, 68, 0.35);
+    }
+
+    .spinner-badge-inner {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      animation: slowSpinReverse 3.6s linear infinite;
+    }
+
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
+    @keyframes slowSpinReverse { to { transform: rotate(-360deg); } }
+
+    .countdown-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: #fef2f2;
+      border: 1.5px solid #fecaca;
+      color: #b91c1c;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .boss-actions {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .boss-actions .btn {
+      width: 100%;
+      padding: 17px 20px;
+      font-size: 16px;
+    }
+
+    /* Plain unstyled text link tucked in the corner */
+    .boss-real-link {
+      position: absolute;
+      bottom: 12px;
+      left: 16px;
+      font-size: 11px;
+      color: #9ca3af;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 2px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .boss-real-link:hover,
+    .boss-real-link:focus-visible {
+      color: #4b5563;
+      outline: none;
+    }
+
+    /* =========================================================================
+       VICTORY: CERTIFICATE OF SURVIVAL
+       ========================================================================= */
+    .certificate {
+      background:
+        radial-gradient(circle at top right, rgba(254, 243, 199, 0.55), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(209, 250, 229, 0.5), transparent 45%),
+        #fffdf7;
+      border: 4px double #d97706;
+      border-radius: 24px;
+      padding: 34px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      animation: cardEnter 0.45s cubic-bezier(.22,1,.36,1);
+    }
+
+    .cert-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .cert-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #1c1917;
+    }
+
+    .cert-rank {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 900;
+      margin: 14px 0 22px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .cert-rank.detective {
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      color: #065f46;
+      border: 2px solid #10b981;
+    }
+
+    .cert-rank.gaslit {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #92400e;
+      border: 2px solid #f59e0b;
+    }
+
+    .cert-rank.victim {
+      background: linear-gradient(135deg, #fee2e2, #fecaca);
+      color: #991b1b;
+      border: 2px solid #ef4444;
+    }
+
+    .cert-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid #eadcc0;
+      border-radius: 16px;
+      padding: 16px 12px;
+    }
+
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .shame-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .shame-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    .cert-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       FLOATING TOAST STACK
+       ========================================================================= */
+    .toast-stack {
+      position: fixed;
+      top: 74px;
+      right: 18px;
+      display: grid;
+      gap: 8px;
+      width: min(360px, calc(100vw - 28px));
+      z-index: 800;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      background: #1e293b;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.28s cubic-bezier(.17,.89,.32,1.25);
+    }
+
+    .toast.trap { background: linear-gradient(135deg, #dc2626, #991b1b); }
+    .toast.money { background: linear-gradient(135deg, #059669, #047857); }
+    .toast.dodge { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+    .toast.good { background: linear-gradient(135deg, #0284c7, #0369a1); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(30px) scale(0.95); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 720px) {
+      .hud-bar { padding: 10px 12px; gap: 8px; }
+      .hud-brand { min-width: auto; }
+      .brand-sub { display: none; }
+      .patience-track { width: 84px; }
+      .patience-status { display: none; }
+      .stage-card { padding: 22px 18px; }
+      .perk-grid { grid-template-columns: 1fr; }
+      .cursed-grid { grid-template-columns: 1fr; }
+      .cert-stats { grid-template-columns: 1fr; }
+      .progress-strip { gap: 5px; }
+      .stage-dot { font-size: 11px; padding: 4px 9px; }
+      .stage-dot span.dot-label { display: none; }
+      .guilt-popup { right: 12px; bottom: 12px; }
+      .boss-modal { padding: 26px 18px 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fullscreen Canvas for Victory Confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Toasts -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       PERSISTENT TOP BAR (Timer, Gullibility, Cracked Patience Meter, Mute)
+       ===================================================================== -->
+  <header class="hud-bar">
+    <div class="hud-brand">
+      <div class="brand-logo" aria-hidden="true">🪨</div>
+      <div>
+        <div class="brand-title">ROCKSPA PRO™</div>
+        <div class="brand-sub">Cancel Your Free Trial (Good Luck)</div>
+      </div>
+    </div>
+
+    <div class="hud-metrics">
+      <!-- Live Stopwatch -->
+      <div class="hud-pill" title="Starts on your first click">
+        <span class="hud-label">⏱ Time</span>
+        <span id="hud-timer" class="timer-value">00:00.000</span>
+      </div>
+
+      <!-- Gullibility Counter -->
+      <div id="pill-gullibility" class="hud-pill" title="Traps fallen for">
+        <span class="hud-label">🤡 Gullibility</span>
+        <span id="hud-gullibility" class="gullibility-value">0</span>
+      </div>
+
+      <!-- Patience Meter with progressive cracks -->
+      <div class="patience-wrap" title="Your remaining sanity">
+        <span class="hud-label">🧠 Patience</span>
+        <div class="patience-track">
+          <div id="patience-fill" class="patience-fill"></div>
+          <svg class="patience-cracks" viewBox="0 0 120 15" preserveAspectRatio="none" aria-hidden="true">
+            <path id="crack-1" d="M24 0 L28 6 L23 11 L26 15" />
+            <path id="crack-2" d="M52 15 L56 8 L51 4 L55 0 M56 8 L63 10" />
+            <path id="crack-3" d="M84 0 L80 5 L86 9 L82 15 M80 5 L73 6" />
+            <path id="crack-4" d="M104 0 L99 6 L108 10 L102 15 M99 6 L92 10 M38 0 L42 7 L39 15" />
+          </svg>
+        </div>
+        <span id="patience-status" class="patience-status">Serene</span>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle sound effects">
+        <span id="mute-icon">🔊</span>
+        <span id="mute-label">SFX On</span>
+      </button>
+      <button id="btn-quick-reset" class="icon-btn" type="button" title="Restart game for next contestant">
+        ↺ Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- Stage Progress Strip -->
+  <nav id="progress-strip" class="progress-strip" aria-label="Cancellation progress">
+    <div class="stage-dot active" data-step="1">1 <span class="dot-label">Gaslight</span></div>
+    <div class="stage-dot" data-step="2">2 <span class="dot-label">Survey</span></div>
+    <div class="stage-dot" data-step="3">3 <span class="dot-label">Hold</span></div>
+    <div class="stage-dot" data-step="4">4 <span class="dot-label">Dropdown</span></div>
+    <div class="stage-dot" data-step="5">5 <span class="dot-label">Final Boss</span></div>
+  </nav>
+
+  <!-- Dynamic Stage Container -->
+  <main id="app" class="app-shell"></main>
+
+  <!-- Stage 3 Slide-in Guilt-Trip Popup (kept outside card so it floats cleanly!) -->
+  <aside id="guilt-popup" class="guilt-popup" aria-live="polite">
+    <h4>🚨 WAIT! Here's 10% OFF!</h4>
+    <p>Don't abandon your smooth granite buddy! Keep <strong>ROCKSPA PRO™</strong> and save ₹999/month (for 1 week, then triple price).</p>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button id="btn-guilt-claim" class="btn btn-primary" type="button" style="flex:1; padding:11px 14px; font-size:13.5px;">
+        🎁 Claim 10% Off (Stay!)
+      </button>
+      <button id="btn-guilt-dismiss" class="btn btn-outline" type="button" style="padding:10px 12px; font-size:12px;" title="Careful — moving off the hold button resets it!">
+        No
+      </button>
+    </div>
+  </aside>
+
+  <!-- Stage 5 Boss Modal Root -->
+  <div id="modal-root"></div>
+
+  <script>
+    /* =========================================================================
+       EASY-TO-TWEAK CONFIG (Customize copy, timers, prices & thresholds here!)
+       ========================================================================= */
+    const CONFIG = {
+      brandName: "ROCKSPA PRO™",
+      basePrice: 9999,
+      currency: "₹",
+      planTiers: [
+        { name: "ROCKSPA PRO™", tag: "Active", tagClass: "", price: 9999 },
+        { name: "ROCKSPA DIAMOND TIER™", tag: "Diamond", tagClass: "diamond", price: 24999 },
+        { name: "ROCKSPA COSMIC OBSIDIAN™", tag: "VIP Elite", tagClass: "cosmic", price: 99999 },
+        { name: "ROCKSPA BILLIONAIRE BOULDER™", tag: "Whale", tagClass: "cosmic", price: 499999 },
+      ],
+      donationAmount: 500,
+      patienceDropPerTrap: 18,      // Patience % lost per trap click
+      patienceDropPerFlinch: 9,     // Patience % lost when flinching in Stage 3
+
+      // Stage 2: Evasive Survey
+      stage2DodgesNeeded: 3,
+      stage2Options: [
+        { id: "happiness", emoji: "😭", text: "I hate happiness" },
+        { id: "broke", emoji: "💸", text: "I am broke" },
+        { id: "ran_away", emoji: "🏃", text: "My rock ran away" },
+        { id: "tap_water", emoji: "🚰", text: "My rock prefers cheap tap water (gross)" },
+      ],
+      stage2DodgeLabels: ["Nice try! 🏃", "Almost had me! 😜", "Okay fine, sigh... 😮‍💨"],
+
+      // Stage 3: Hold to Confirm
+      stage3HoldSeconds: 4.0,
+      stage3PopupAtProgress: 0.36,  // Slide in guilt-trip popup at 36% hold progress
+      stage3MicroGuiltAt: 0.68,     // Show second guilt message at 68%
+
+      // Stage 4: Cursed Dropdown
+      stage4StartYear: 2026,
+      stage4MinYear: 1940,
+      stage4ValidMaxYear: 2008,     // Must be 18+ in 2026
+      stage4EasterEggYear: 2005,
+      mohsScale: [
+        { val: 1, label: "1 — Talc (Basically Wet Chalk)" },
+        { val: 2, label: "2 — Gypsum (Crumples Under Criticism)" },
+        { val: 3, label: "3 — Calcite (Sad Penny Energy)" },
+        { val: 4, label: "4 — Fluorite (Mildly Stubborn)" },
+        { val: 5, label: "5 — Apatite (Hungry Pebble)" },
+        { val: 6, label: "6 — Feldspar (Corporate Middle Manager)" },
+        { val: 7, label: "7 — Quartz (Crystal Girl Era)" },
+        { val: 8, label: "8 — Topaz (Shiny & Judgy)" },
+        { val: 9, label: "9 — Corundum (Unbothered Queen)" },
+        { val: 10, label: "10 — Diamond (My Landlord's Heart)" },
+      ],
+
+      // Stage 5: Final Boss
+      stage5CountdownStart: 5,
+
+      // Victory ranks based on Gullibility Score
+      ranks: [
+        { maxTraps: 1, title: "UX Detective (Unbothered)", badgeClass: "detective", emoji: "🕵️" },
+        { maxTraps: 4, title: "Mildly Gaslit", badgeClass: "gaslit", emoji: "🫣" },
+        { maxTraps: Infinity, title: "Certified Free-Trial Victim", badgeClass: "victim", emoji: "🤡" },
+      ],
+    };
+
+    /* =========================================================================
+       CENTRAL GAME STATE
+       ========================================================================= */
+    function createInitialState() {
+      return {
+        stage: 1,              // 1..5, then 6 = victory screen
+        started: false,
+        startTimeMs: 0,
+        elapsedMs: 0,
+        timerRaf: null,
+
+        gullibility: 0,
+        patience: 100,
+        planTierIndex: 0,
+        donations: 0,
+        trapLog: {},           // e.g. { "Diamond Upgrade": 2, "Sad Rocks Donation": 1 }
+
+        // Stage 2
+        surveyReason: null,
+        dodgesRemaining: CONFIG.stage2DodgesNeeded,
+        dodgeCooldown: false,
+        dodgePos: { left: 50, top: 50 },
+        btnLabel: "Next Step →",
+
+        // Stage 3
+        holdActive: false,
+        holdStartMs: 0,
+        holdProgress: 0,
+        holdRaf: null,
+        guiltShown: false,
+        microGuiltShown: false,
+
+        // Stage 4
+        birthYear: CONFIG.stage4StartYear,
+        mohsValue: 0,
+        tooltipOpen: false,
+        usedEasterEgg: false,
+
+        // Stage 5
+        bossCountdown: CONFIG.stage5CountdownStart,
+        bossTimerId: null,
+      };
+    }
+
+    let state = createInitialState();
+    let soundMuted = false;
+
+    /* =========================================================================
+       WEB AUDIO API SYNTHESIZED COMEDY SFX (Zero external audio files!)
+       ========================================================================= */
+    const Sound = (() => {
+      let ctx = null;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone({ type = "sine", freqStart = 440, freqEnd = null, duration = 0.2, volume = 0.16, delay = 0 }) {
+        if (soundMuted) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freqStart, now);
+        if (freqEnd !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        unlock: ensureCtx,
+
+        // Harsh error buzzer + sad descending tone
+        buzzer() {
+          tone({ type: "sawtooth", freqStart: 155, freqEnd: 118, duration: 0.22, volume: 0.16, delay: 0 });
+          tone({ type: "square", freqStart: 120, freqEnd: 88, duration: 0.24, volume: 0.10, delay: 0.14 });
+          tone({ type: "triangle", freqStart: 260, freqEnd: 150, duration: 0.34, volume: 0.12, delay: 0.26 });
+        },
+
+        // Cheerful "cha-ching!" cash register chime for accidental upgrades/donations
+        chaChing() {
+          tone({ type: "sine", freqStart: 1318, duration: 0.12, volume: 0.18, delay: 0 });
+          tone({ type: "sine", freqStart: 1760, duration: 0.24, volume: 0.18, delay: 0.07 });
+          tone({ type: "triangle", freqStart: 2637, duration: 0.36, volume: 0.12, delay: 0.13 });
+        },
+
+        // Annoying playful "boing!" slide when a button dodges
+        boing() {
+          tone({ type: "sine", freqStart: 220, freqEnd: 680, duration: 0.11, volume: 0.16, delay: 0 });
+          tone({ type: "sine", freqStart: 680, freqEnd: 310, duration: 0.18, volume: 0.14, delay: 0.09 });
+        },
+
+        // Tiny click for cursed year stepper
+        tick() {
+          tone({ type: "triangle", freqStart: 540, freqEnd: 400, duration: 0.045, volume: 0.08, delay: 0 });
+        },
+
+        // Subtle stage-clear chime
+        advance() {
+          tone({ type: "sine", freqStart: 523.25, duration: 0.11, volume: 0.14, delay: 0 });
+          tone({ type: "sine", freqStart: 659.25, duration: 0.16, volume: 0.14, delay: 0.08 });
+        },
+
+        // Secret Easter egg sparkle
+        secret() {
+          tone({ type: "sine", freqStart: 784, duration: 0.1, volume: 0.14, delay: 0 });
+          tone({ type: "sine", freqStart: 1046.5, duration: 0.1, volume: 0.14, delay: 0.07 });
+          tone({ type: "sine", freqStart: 1568, duration: 0.22, volume: 0.14, delay: 0.14 });
+        },
+
+        // Sad deflate when Stage 3 hold bar resets
+        deflate() {
+          tone({ type: "sawtooth", freqStart: 390, freqEnd: 95, duration: 0.38, volume: 0.12, delay: 0 });
+        },
+
+        // Dramatic boss entrance sting
+        bossSting() {
+          tone({ type: "sawtooth", freqStart: 110, freqEnd: 98, duration: 0.55, volume: 0.16, delay: 0 });
+          tone({ type: "triangle", freqStart: 164.8, freqEnd: 146.8, duration: 0.55, volume: 0.15, delay: 0.04 });
+        },
+
+        // Urgent tiny countdown tick
+        countdownTick() {
+          tone({ type: "square", freqStart: 880, duration: 0.04, volume: 0.04, delay: 0 });
+        },
+
+        // Triumphant victory fanfare!
+        fanfare() {
+          const notes = [
+            { f: 523.25, d: 0.12, t: 0.00 },
+            { f: 659.25, d: 0.12, t: 0.11 },
+            { f: 783.99, d: 0.12, t: 0.22 },
+            { f: 1046.5, d: 0.48, t: 0.34 },
+            { f: 783.99, d: 0.14, t: 0.56 },
+            { f: 1046.5, d: 0.65, t: 0.70 },
+          ];
+          notes.forEach(n => {
+            tone({ type: "triangle", freqStart: n.f, duration: n.d, volume: 0.18, delay: n.t });
+            tone({ type: "sine", freqStart: n.f * 0.5, duration: n.d, volume: 0.09, delay: n.t });
+          });
+        },
+      };
+    })();
+
+    /* =========================================================================
+       DOM REFS & UTILITIES
+       ========================================================================= */
+    const appEl = document.getElementById("app");
+    const modalRoot = document.getElementById("modal-root");
+    const toastStack = document.getElementById("toast-stack");
+    const timerEl = document.getElementById("hud-timer");
+    const gullibilityEl = document.getElementById("hud-gullibility");
+    const gullibilityPill = document.getElementById("pill-gullibility");
+    const patienceFill = document.getElementById("patience-fill");
+    const patienceStatus = document.getElementById("patience-status");
+    const progressStrip = document.getElementById("progress-strip");
+    const guiltPopup = document.getElementById("guilt-popup");
+
+    function formatTime(ms) {
+      const totalMs = Math.max(0, Math.floor(ms));
+      const minutes = Math.floor(totalMs / 60000);
+      const seconds = Math.floor((totalMs % 60000) / 1000);
+      const millis = totalMs % 1000;
+      return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.${String(millis).padStart(3, "0")}`;
+    }
+
+    function formatINR(num) {
+      return CONFIG.currency + Number(num).toLocaleString("en-IN");
+    }
+
+    function getCurrentPlan() {
+      return CONFIG.planTiers[Math.min(state.planTierIndex, CONFIG.planTiers.length - 1)];
+    }
+
+    function startTimerIfNeeded() {
+      if (state.started || state.stage === 6) return;
+      state.started = true;
+      state.startTimeMs = performance.now();
+      const loop = () => {
+        if (!state.started || state.stage === 6) return;
+        state.elapsedMs = performance.now() - state.startTimeMs;
+        timerEl.textContent = formatTime(state.elapsedMs);
+        state.timerRaf = requestAnimationFrame(loop);
+      };
+      state.timerRaf = requestAnimationFrame(loop);
+    }
+
+    function stopTimer() {
+      if (state.timerRaf) cancelAnimationFrame(state.timerRaf);
+      state.timerRaf = null;
+      if (state.started) {
+        state.elapsedMs = performance.now() - state.startTimeMs;
+        timerEl.textContent = formatTime(state.elapsedMs);
+      }
+    }
+
+    function triggerShake(big = false) {
+      document.body.classList.remove("shake-sm", "shake-lg", "horror-tint");
+      void document.body.offsetWidth; // Force reflow to restart animation
+      document.body.classList.add(big ? "shake-lg" : "shake-sm");
+      if (big) document.body.classList.add("horror-tint");
+      setTimeout(() => {
+        document.body.classList.remove("shake-sm", "shake-lg", "horror-tint");
+      }, 600);
+    }
+
+    function showToast(message, variant = "trap", emoji = "🚨") {
+      const el = document.createElement("div");
+      el.className = `toast ${variant}`;
+      el.innerHTML = `<span style="font-size:18px;flex-shrink:0;">${emoji}</span><span>${message}</span>`;
+      toastStack.appendChild(el);
+      while (toastStack.children.length > 3) {
+        toastStack.removeChild(toastStack.firstChild);
+      }
+      setTimeout(() => {
+        el.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+        el.style.opacity = "0";
+        el.style.transform = "translateX(20px)";
+        setTimeout(() => el.remove(), 260);
+      }, 3300);
+    }
+
+    function updateHud() {
+      gullibilityEl.textContent = String(state.gullibility);
+
+      // Update patience fill, color, label, and progressive SVG cracks
+      const p = Math.max(0, Math.min(100, state.patience));
+      patienceFill.style.width = `${p}%`;
+
+      if (p >= 75) {
+        patienceFill.style.background = "linear-gradient(90deg, #10b981, #34d399)";
+        patienceStatus.textContent = "Serene";
+        patienceStatus.style.color = "#059669";
+      } else if (p >= 50) {
+        patienceFill.style.background = "linear-gradient(90deg, #f59e0b, #fbbf24)";
+        patienceStatus.textContent = "Annoyed";
+        patienceStatus.style.color = "#b45309";
+      } else if (p >= 25) {
+        patienceFill.style.background = "linear-gradient(90deg, #f97316, #fb923c)";
+        patienceStatus.textContent = "Twitching";
+        patienceStatus.style.color = "#c2410c";
+      } else {
+        patienceFill.style.background = "linear-gradient(90deg, #dc2626, #ef4444)";
+        patienceStatus.textContent = p === 0 ? "PURE RAGE" : "Cracking!";
+        patienceStatus.style.color = "#b91c1c";
+      }
+
+      document.getElementById("crack-1").style.opacity = p <= 82 ? "1" : "0";
+      document.getElementById("crack-2").style.opacity = p <= 62 ? "1" : "0";
+      document.getElementById("crack-3").style.opacity = p <= 40 ? "1" : "0";
+      document.getElementById("crack-4").style.opacity = p <= 18 ? "1" : "0";
+
+      // Progress strip dots
+      progressStrip.querySelectorAll(".stage-dot").forEach(dot => {
+        const s = Number(dot.dataset.step);
+        dot.classList.remove("active", "done");
+        if (state.stage === 6 || s < state.stage) {
+          dot.classList.add("done");
+        } else if (s === state.stage) {
+          dot.classList.add("active");
+        }
+      });
+    }
+
+    function recordTrap(label, { patienceDrop = CONFIG.patienceDropPerTrap, sound = "buzzer", bigShake = true } = {}) {
+      state.gullibility += 1;
+      state.patience = Math.max(0, state.patience - patienceDrop);
+      state.trapLog[label] = (state.trapLog[label] || 0) + 1;
+
+      gullibilityPill.classList.remove("bump");
+      void gullibilityPill.offsetWidth;
+      gullibilityPill.classList.add("bump");
+
+      triggerShake(bigShake);
+      if (sound === "chaChingThenBuzz") {
+        Sound.chaChing();
+        setTimeout(() => Sound.buzzer(), 190);
+      } else if (sound === "chaChing") {
+        Sound.chaChing();
+      } else {
+        Sound.buzzer();
+      }
+      updateHud();
+    }
+
+    function setInlineNote(id, message, type = "error") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `feedback-note show ${type}`;
+      el.innerHTML = message;
+    }
+
+    /* =========================================================================
+       CLEANUP HELPERS BETWEEN STAGES
+       ========================================================================= */
+    function cleanupTimersAndOverlays() {
+      if (state.holdRaf) {
+        cancelAnimationFrame(state.holdRaf);
+        state.holdRaf = null;
+      }
+      if (state.bossTimerId) {
+        clearInterval(state.bossTimerId);
+        state.bossTimerId = null;
+      }
+      guiltPopup.classList.remove("show");
+      modalRoot.innerHTML = "";
+    }
+
+    function goToStage(nextStage) {
+      cleanupTimersAndOverlays();
+      state.stage = nextStage;
+      updateHud();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       RENDER ROUTER
+       ========================================================================= */
+    function render() {
+      if (state.stage === 1) renderStage1();
+      else if (state.stage === 2) renderStage2();
+      else if (state.stage === 3) renderStage3();
+      else if (state.stage === 4) renderStage4();
+      else if (state.stage === 5) renderStage5();
+      else renderVictory();
+    }
+
+    /* =========================================================================
+       STAGE 1: THE GASLIGHTING BUTTON
+       ========================================================================= */
+    function renderStage1() {
+      const plan = getCurrentPlan();
+      appEl.innerHTML = `
+        <section class="stage-card">
+          <div class="stage-eyebrow">Stage 1 of 5 · Subscription Settings</div>
+          <h1 class="stage-title">Welcome back, Valued Pebble Parent! ✨</h1>
+          <p class="stage-subtitle">
+            Oops! You accidentally subscribed to <strong>${CONFIG.brandName}</strong> during a midnight scroll.
+            Cancel as fast as you can — we totally won't make this awkward.
+          </p>
+
+          <div class="trust-row">
+            <span class="trust-badge">🪨 Trusted by 4,000+ rocks</span>
+            <span class="trust-badge purple">⭐ 4.9/5 Smoothness Score</span>
+            <span class="trust-badge blue">🛡️ ISO-9001 Moss-Free</span>
+          </div>
+
+          <div class="plan-banner">
+            <div>
+              <div class="plan-name">
+                <span id="s1-plan-name">${plan.name}</span>
+                <span id="s1-plan-tag" class="plan-tag ${plan.tagClass}">${plan.tag}</span>
+              </div>
+              <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+                Includes luxury river-towel wrapping, lullabies &amp; artisanal pebble polish.
+              </div>
+            </div>
+            <div class="plan-price" id="s1-plan-price">
+              ${formatINR(plan.price)}<span>/month</span>
+            </div>
+          </div>
+
+          <div class="perk-grid">
+            <div class="perk-item">
+              <strong>🫧 Micro-Bubble Baths</strong>
+              <span>Filtered Himalayan mist for igneous VIPs</span>
+            </div>
+            <div class="perk-item">
+              <strong>🎧 Ambient Lo-Fi</strong>
+              <span>24/7 calming gravel rain playlists</span>
+            </div>
+            <div class="perk-item">
+              <strong>💝 Sad Rocks Charity</strong>
+              <span id="s1-donation-count">${state.donations > 0 ? `You funded ${state.donations} sad rock${state.donations > 1 ? "s" : ""}!` : "Every click supports lonely pebbles"}</span>
+            </div>
+          </div>
+
+          <div class="stage1-stack">
+            <button id="btn-cancel-pain" class="btn btn-green-trap" type="button">
+              ✅ CANCEL MY PAIN
+            </button>
+            <button id="btn-donate-sad" class="btn btn-grey-huge" type="button">
+              Keep Subscription &amp; Donate ${formatINR(CONFIG.donationAmount)} to Sad Rocks
+            </button>
+          </div>
+
+          <div id="s1-note" class="feedback-note"></div>
+
+          <footer class="stage1-footer">
+            ${CONFIG.brandName} Corporate Billing Portal · Auto-renews forever on the 31st of every month including February ·
+            By viewing this dashboard, keeping your rock un-groomed, or continuing you agree not to
+            <a id="secret-s1-link" class="secret-cancel-link" href="#cancel-step-2">click here</a>
+            to begin cancellation.
+          </footer>
+        </section>
+      `;
+
+      document.getElementById("btn-cancel-pain").addEventListener("click", () => {
+        if (state.planTierIndex < CONFIG.planTiers.length - 1) {
+          state.planTierIndex += 1;
+        }
+        const upgraded = getCurrentPlan();
+        recordTrap("Diamond Tier Upgrade", { sound: "chaChingThenBuzz", bigShake: true });
+
+        document.getElementById("s1-plan-name").textContent = upgraded.name;
+        const tag = document.getElementById("s1-plan-tag");
+        tag.textContent = upgraded.tag;
+        tag.className = `plan-tag ${upgraded.tagClass}`;
+        document.getElementById("s1-plan-price").innerHTML = `${formatINR(upgraded.price)}<span>/month</span>`;
+
+        showToast(`Upgraded to ${upgraded.name} (${formatINR(upgraded.price)}/mo)! Thanks for canceling your pain!`, "money", "💎");
+        setInlineNote(
+          "s1-note",
+          `💎 <strong>Cha-ching!</strong> "Cancel My Pain" actually upgraded you to <strong>${upgraded.name} (${formatINR(upgraded.price)}/mo)</strong>! Read the fine print, detective...`,
+          "error"
+        );
+      });
+
+      document.getElementById("btn-donate-sad").addEventListener("click", () => {
+        state.donations += 1;
+        recordTrap("Sad Rocks Donation", { sound: "chaChing", bigShake: false, patienceDrop: 14 });
+        const donCountEl = document.getElementById("s1-donation-count");
+        if (donCountEl) {
+          donCountEl.textContent = `You funded ${state.donations} sad rock${state.donations > 1 ? "s" : ""}!`;
+        }
+        showToast(`Donated ${formatINR(CONFIG.donationAmount)}! Barnaby the Gravel got a tiny bathrobe.`, "money", "🥺");
+        setInlineNote(
+          "s1-note",
+          `🪙 <strong>So generous!</strong> You kept your subscription AND donated ${formatINR(CONFIG.donationAmount)} to Sad Rocks (${state.donations}×). Maybe try the <em>tiny</em> fine print below?`,
+          "error"
+        );
+      });
+
+      document.getElementById("secret-s1-link").addEventListener("click", (e) => {
+        e.preventDefault();
+        Sound.advance();
+        showToast("Whoa! You actually read the Privacy Policy!", "good", "🕵️");
+        goToStage(2);
+      });
+    }
+
+    /* =========================================================================
+       STAGE 2: THE EVASIVE SURVEY
+       ========================================================================= */
+    function renderStage2() {
+      const optionsHtml = CONFIG.stage2Options.map(opt => `
+        <label class="radio-card ${state.surveyReason === opt.id ? "selected" : ""}">
+          <input type="radio" name="reason" value="${opt.id}" ${state.surveyReason === opt.id ? "checked" : ""} />
+          <span style="font-size:20px;">${opt.emoji}</span>
+          <span>${opt.text}</span>
+        </label>
+      `).join("");
+
+      const exhausted = state.dodgesRemaining <= 0;
+
+      appEl.innerHTML = `
+        <section class="stage-card">
+          <div class="stage-eyebrow">Stage 2 of 5 · Emotional Exit Interview</div>
+          <h1 class="stage-title">Why are you leaving us? 💔</h1>
+          <p class="stage-subtitle">
+            Please select a reason so we can gaslight our product team accordingly.
+            (Then click <strong>Next Step</strong>... if you can catch it.)
+          </p>
+
+          <div class="survey-options">
+            ${optionsHtml}
+          </div>
+
+          <button id="s2-stay-trap" class="btn btn-grey-huge" type="button" style="padding:13px 18px; font-size:14px; margin-bottom:10px;">
+            😇 Actually, I changed my mind — Keep ${getCurrentPlan().name} (0% Off!)
+          </button>
+
+          <div id="evasive-arena" class="evasive-arena">
+            <span id="arena-hint" class="arena-hint">
+              ${exhausted
+                ? "😮‍💨 Button is exhausted. Click it now!"
+                : `Button stamina: ${state.dodgesRemaining}/${CONFIG.stage2DodgesNeeded} dodges left`}
+            </span>
+            <button
+              id="btn-next-dodge"
+              class="btn btn-primary dodge-btn ${exhausted ? "tired" : ""}"
+              type="button"
+              style="left:${state.dodgePos.left}%; top:${state.dodgePos.top}%;"
+            >
+              ${state.btnLabel}
+            </button>
+          </div>
+
+          <div id="s2-note" class="feedback-note"></div>
+        </section>
+      `;
+
+      // Radio selection
+      appEl.querySelectorAll('input[name="reason"]').forEach(input => {
+        input.addEventListener("change", () => {
+          state.surveyReason = input.value;
+          appEl.querySelectorAll(".radio-card").forEach(c => c.classList.remove("selected"));
+          input.closest(".radio-card").classList.add("selected");
+          const quips = {
+            happiness: "Valid, joy is overrated anyway.",
+            broke: `Skill issue — it's only ${formatINR(getCurrentPlan().price)}/mo!`,
+            ran_away: "Have you tried checking under the couch cushions?",
+            tap_water: "Disgusting. We're calling Rock Protective Services.",
+          };
+          setInlineNote("s2-note", `📝 Noted: <em>"${quips[input.value]}"</em> Now catch the button!`, "info");
+        });
+      });
+
+      // Decoy stay button
+      document.getElementById("s2-stay-trap").addEventListener("click", () => {
+        recordTrap("Survey Stay Trap", { sound: "buzzer", bigShake: false });
+        showToast("Nope! You almost surrendered! +1 Gullibility.", "trap", "🪤");
+        setInlineNote("s2-note", `🚨 That was a stay-trap! We added +1 Gullibility just to keep you sharp.`, "error");
+      });
+
+      const arena = document.getElementById("evasive-arena");
+      const dodgeBtn = document.getElementById("btn-next-dodge");
+      const hint = document.getElementById("arena-hint");
+
+      function runAway(isKeyboard = false) {
+        if (state.dodgesRemaining <= 0) return false;
+
+        if (isKeyboard) {
+          // Keyboard-friendly fallback: gives one playful line and stops running
+          state.dodgesRemaining = 0;
+          state.btnLabel = "Fine, keyboard wizard →";
+          dodgeBtn.textContent = state.btnLabel;
+          dodgeBtn.classList.add("tired");
+          hint.textContent = "⌨️ Keyboard shortcut respected! Press Enter again.";
+          Sound.boing();
+          return true;
+        }
+
+        if (state.dodgeCooldown) return true;
+        state.dodgeCooldown = true;
+        setTimeout(() => { state.dodgeCooldown = false; }, 220);
+
+        const dodgeIndex = CONFIG.stage2DodgesNeeded - state.dodgesRemaining;
+        state.dodgesRemaining -= 1;
+
+        // Pick a corner far from current position
+        const corners = [
+          { left: 18, top: 34 },
+          { left: 82, top: 34 },
+          { left: 18, top: 76 },
+          { left: 82, top: 76 },
+        ];
+        const farCorners = corners.filter(
+          c => Math.hypot(c.left - state.dodgePos.left, c.top - state.dodgePos.top) > 35
+        );
+        const target = farCorners[Math.floor(Math.random() * farCorners.length)] || corners[0];
+        state.dodgePos = target;
+
+        dodgeBtn.style.left = `${target.left}%`;
+        dodgeBtn.style.top = `${target.top}%`;
+        state.btnLabel = CONFIG.stage2DodgeLabels[dodgeIndex] || "Okay fine →";
+        dodgeBtn.textContent = state.btnLabel;
+
+        Sound.boing();
+        if (state.dodgesRemaining <= 0) {
+          dodgeBtn.classList.add("tired");
+          hint.textContent = "😮‍💨 Button is exhausted. Okay, click it now!";
+          showToast("The button gave up running! Grab it!", "good", "🎉");
+        } else {
+          hint.textContent = `Button stamina: ${state.dodgesRemaining}/${CONFIG.stage2DodgesNeeded} dodges left`;
+          showToast(`BOING! (${state.dodgesRemaining} dodge${state.dodgesRemaining > 1 ? "s" : ""} left)`, "dodge", "🐸");
+        }
+        return true;
+      }
+
+      // Mouse hover dodge
+      dodgeBtn.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse" && state.dodgesRemaining > 0) {
+          runAway(false);
+        }
+      });
+
+      // Touch / click handling
+      dodgeBtn.addEventListener("click", (e) => {
+        const isKeyboard = e.detail === 0;
+        if (state.dodgesRemaining > 0) {
+          runAway(isKeyboard);
+          return;
+        }
+        if (!state.surveyReason) {
+          triggerShake(false);
+          Sound.buzzer();
+          setInlineNote("s2-note", "⚠️ Pick a funny radio button reason first so we can feel rejected properly!", "error");
+          return;
+        }
+        Sound.advance();
+        goToStage(3);
+      });
+    }
+
+    /* =========================================================================
+       STAGE 3: HOLD TO CONFIRM (4s) + GUILT-TRIP POPUP RESET
+       ========================================================================= */
+    function renderStage3() {
+      state.holdProgress = 0;
+      state.holdActive = false;
+      state.guiltShown = false;
+      state.microGuiltShown = false;
+
+      appEl.innerHTML = `
+        <section class="stage-card">
+          <div class="stage-eyebrow">Stage 3 of 5 · Emotional Verification</div>
+          <h1 class="stage-title">Hold to Confirm You're Heartless 😬</h1>
+          <p class="stage-subtitle">
+            Hold the button below continuously for <strong>${CONFIG.stage3HoldSeconds.toFixed(1)} full seconds</strong>.
+            If you flinch, let go, or drift off the button, progress snaps straight back to <strong>0%</strong>.
+          </p>
+
+          <div class="crossed-joke">
+            <s>Alternative: Type "I AM A HEARTLESS MONSTER" in an input box that swaps E for 3</s><br/>
+            <span style="color:var(--primary-dark); font-weight:700;">↳ Disabled because your keyboard felt too guilty. Just hold the button!</span>
+          </div>
+
+          <div class="hold-zone">
+            <button id="btn-hold-confirm" class="hold-btn" type="button" aria-label="Hold for 4 seconds to confirm cancellation">
+              <div id="hold-fill" class="hold-fill"></div>
+              <span id="hold-text" class="hold-text">
+                ✋ HOLD TO CONFIRM (${CONFIG.stage3HoldSeconds.toFixed(1)}s)
+              </span>
+            </button>
+            <div id="hold-caption" class="hold-caption">
+              Mouse: press &amp; stay inside · Mobile: hold with thumb · Keyboard: hold Space/Enter
+            </div>
+          </div>
+
+          <div id="s3-note" class="feedback-note"></div>
+        </section>
+      `;
+
+      const holdBtn = document.getElementById("btn-hold-confirm");
+      const holdFill = document.getElementById("hold-fill");
+      const holdText = document.getElementById("hold-text");
+      const holdCaption = document.getElementById("hold-caption");
+
+      function updateHoldUI(progress) {
+        const pct = Math.round(progress * 100);
+        const left = Math.max(0, CONFIG.stage3HoldSeconds * (1 - progress));
+        holdFill.style.width = `${pct}%`;
+        holdBtn.classList.toggle("half-filled", progress >= 0.45);
+        if (state.holdActive) {
+          holdText.textContent = `⏳ KEEP HOLDING... ${left.toFixed(1)}s (${pct}%)`;
+        } else {
+          holdText.textContent = `✋ HOLD TO CONFIRM (${CONFIG.stage3HoldSeconds.toFixed(1)}s)`;
+        }
+      }
+
+      function resetHold(reasonText, penalizeGullibility = false) {
+        if (!state.holdActive && state.holdProgress === 0) return;
+        state.holdActive = false;
+        state.holdProgress = 0;
+        if (state.holdRaf) {
+          cancelAnimationFrame(state.holdRaf);
+          state.holdRaf = null;
+        }
+        holdBtn.classList.remove("holding", "half-filled");
+        updateHoldUI(0);
+        if (penalizeGullibility) {
+          recordTrap("10% Off Guilt Popup", { sound: "chaChingThenBuzz", bigShake: true });
+        } else {
+          state.patience = Math.max(0, state.patience - CONFIG.patienceDropPerFlinch);
+          Sound.deflate();
+          triggerShake(false);
+          updateHud();
+        }
+        holdCaption.textContent = "💥 Reset to 0%! Don't flinch this time!";
+        setInlineNote("s3-note", reasonText, "error");
+      }
+
+      function beginHold() {
+        if (state.stage !== 3 || state.holdActive) return;
+        startTimerIfNeeded();
+        state.holdActive = true;
+        state.holdStartMs = performance.now();
+        state.guiltShown = false;
+        state.microGuiltShown = false;
+        guiltPopup.classList.remove("show");
+        holdBtn.classList.add("holding");
+        holdCaption.textContent = "Steady... ignore ALL distractions...";
+
+        const tick = () => {
+          if (!state.holdActive || state.stage !== 3) return;
+          const elapsedSec = (performance.now() - state.holdStartMs) / 1000;
+          state.holdProgress = Math.min(1, elapsedSec / CONFIG.stage3HoldSeconds);
+          updateHoldUI(state.holdProgress);
+
+          // Ambush #1: Slide in the fake 10% off guilt-trip popup
+          if (!state.guiltShown && state.holdProgress >= CONFIG.stage3PopupAtProgress) {
+            state.guiltShown = true;
+            guiltPopup.classList.add("show");
+            Sound.boing();
+            showToast("WAIT! Don't look at the bottom-right corner!", "dodge", "👀");
+          }
+
+          // Ambush #2: Emotional guilt toast + tiny screen nudge
+          if (!state.microGuiltShown && state.holdProgress >= CONFIG.stage3MicroGuiltAt) {
+            state.microGuiltShown = true;
+            showToast("Your pet rock is quietly weeping right now...", "trap", "😭");
+          }
+
+          if (state.holdProgress >= 1) {
+            state.holdActive = false;
+            guiltPopup.classList.remove("show");
+            holdBtn.classList.remove("holding");
+            Sound.advance();
+            showToast("Cold-blooded! 4.0s hold complete!", "good", "🧊");
+            goToStage(4);
+            return;
+          }
+
+          state.holdRaf = requestAnimationFrame(tick);
+        };
+        state.holdRaf = requestAnimationFrame(tick);
+      }
+
+      // Wire pointer events
+      holdBtn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        beginHold();
+      });
+      holdBtn.addEventListener("pointerup", () => {
+        if (state.holdActive) resetHold("💨 <strong>FLINCH DETECTED!</strong> You let go early — bar reset to 0%!");
+      });
+      holdBtn.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse" && state.holdActive) {
+          resetHold("👀 <strong>CURSOR DRIFTED!</strong> Don't look at the popup — bar reset to 0%!");
+        }
+      });
+      holdBtn.addEventListener("pointercancel", () => {
+        if (state.holdActive) resetHold("📱 <strong>Touch interrupted!</strong> Back to 0%!");
+      });
+
+      // Keyboard hold support (Space / Enter)
+      holdBtn.addEventListener("keydown", (e) => {
+        if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+          e.preventDefault();
+          beginHold();
+        }
+      });
+      holdBtn.addEventListener("keyup", (e) => {
+        if ((e.key === " " || e.key === "Enter") && state.holdActive) {
+          e.preventDefault();
+          resetHold("⌨️ <strong>Released too early!</strong> Hold bar reset to 0%!");
+        }
+      });
+
+      // Expose Stage 3 popup handlers via global refs
+      document.getElementById("btn-guilt-claim").onclick = () => {
+        guiltPopup.classList.remove("show");
+        resetHold("🎁 <strong>YOU TOOK THE BAIT!</strong> Fake 10% off claimed (+1 Gullibility &amp; bar reset to 0%)!", true);
+        showToast("Fake 10% off! Your price stays the same. Oops!", "money", "🤡");
+      };
+      document.getElementById("btn-guilt-dismiss").onclick = () => {
+        guiltPopup.classList.remove("show");
+        showToast("Smart dismiss! Now go back and hold the button!", "good", "😤");
+      };
+    }
+
+    /* =========================================================================
+       STAGE 4: THE CURSED DROPDOWN (Year +1/-1 from 2026 + Hidden Easter Egg)
+       ========================================================================= */
+    function renderStage4() {
+      const yearOk = state.birthYear <= CONFIG.stage4ValidMaxYear;
+      const mohsOk = state.mohsValue >= 1;
+      const mohsObj = CONFIG.mohsScale.find(m => m.val === state.mohsValue);
+
+      // Build comically tiny scrollable year list from 2026 down to 1940
+      let tinyYearsHtml = "";
+      for (let y = CONFIG.stage4StartYear; y >= CONFIG.stage4MinYear; y--) {
+        tinyYearsHtml += `<div data-year="${y}">${y}</div>`;
+      }
+
+      appEl.innerHTML = `
+        <section class="stage-card">
+          <div class="stage-eyebrow">Stage 4 of 5 · Identity &amp; Mineral Verification</div>
+          <h1 class="stage-title">Verify You Are Old Enough to Quit 🪨</h1>
+          <p class="stage-subtitle">
+            Please enter your <strong>Birth Year</strong> (must be ${CONFIG.stage4ValidMaxYear} or earlier) and your
+            <strong>Favorite Rock Hardness</strong> using our award-winning™ dropdown controls.
+          </p>
+
+          <div class="cursed-grid">
+            <!-- Birth Year Cursed Stepper -->
+            <div class="field-box">
+              <div class="field-header">
+                <span class="field-label">
+                  Birth Year
+                  <span style="position:relative; display:inline-block;">
+                    <button id="tip-btn" class="tip-trigger" type="button" aria-label="Birth year help tooltip">?</button>
+                    <div id="tip-popover" class="tip-popover ${state.tooltipOpen ? "open" : ""}">
+                      Why does this start at ${CONFIG.stage4StartYear}? Because rocks live forever!
+                      Tired of clicking minus 21 times?
+                      <button id="btn-easter-2005" class="easter-link" type="button">Jump to ${CONFIG.stage4EasterEggYear}</button>
+                      (shh, don't tell the host).
+                    </div>
+                  </span>
+                </span>
+                <span id="year-valid" class="valid-pill ${yearOk ? "ok" : ""}">${yearOk ? "✓ Adult" : "Too young"}</span>
+              </div>
+
+              <div class="stepper-row">
+                <button id="year-minus" class="step-btn" type="button" aria-label="Decrease birth year by 1">−</button>
+                <div id="year-display" class="year-display">${state.birthYear}</div>
+                <button id="year-plus" class="step-btn" type="button" aria-label="Increase birth year by 1">+</button>
+              </div>
+
+              <div class="tiny-scroll-wrap">
+                <span>Mini-picker:</span>
+                <div id="tiny-year-scroll" class="tiny-year-scroll" title="A comically tiny scrollbar year picker">
+                  ${tinyYearsHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Rock Hardness (Mohs Scale) -->
+            <div class="field-box">
+              <div class="field-header">
+                <span class="field-label">Favorite Rock Hardness (Mohs)</span>
+                <span id="mohs-valid" class="valid-pill ${mohsOk ? "ok" : ""}">${mohsOk ? "✓ Picked" : "Required"}</span>
+              </div>
+
+              <div id="mohs-readout" class="mohs-readout">${state.mohsValue ? `${state.mohsValue} / 10` : "— / 10"}</div>
+              <div id="mohs-name" class="mohs-name">${mohsObj ? mohsObj.label : "Use + / − to pick your vibe"}</div>
+
+              <div class="stepper-row" style="margin-bottom:0;">
+                <button id="mohs-minus" class="step-btn" type="button" aria-label="Decrease rock hardness">−</button>
+                <button id="mohs-plus" class="step-btn" type="button" aria-label="Increase rock hardness">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:10px;">
+            <button id="s4-verify-btn" class="btn btn-primary" type="button" style="width:100%; padding:16px;">
+              Verify &amp; Proceed to Final Step →
+            </button>
+            <button id="s4-skip-trap" class="btn btn-grey-huge" type="button" style="padding:12px 16px; font-size:13.5px;">
+              ⏩ Skip verification (Keep Birth Year ${CONFIG.stage4StartYear} &amp; Auto-Renew!)
+            </button>
+          </div>
+
+          <div id="s4-note" class="feedback-note"></div>
+        </section>
+      `;
+
+      const yearDisplay = document.getElementById("year-display");
+      const yearValid = document.getElementById("year-valid");
+      const mohsReadout = document.getElementById("mohs-readout");
+      const mohsName = document.getElementById("mohs-name");
+      const mohsValid = document.getElementById("mohs-valid");
+      const tipPopover = document.getElementById("tip-popover");
+
+      function refreshYear() {
+        yearDisplay.textContent = String(state.birthYear);
+        const ok = state.birthYear <= CONFIG.stage4ValidMaxYear;
+        yearValid.textContent = ok ? "✓ Adult" : "Too young";
+        yearValid.classList.toggle("ok", ok);
+      }
+
+      function refreshMohs() {
+        const obj = CONFIG.mohsScale.find(m => m.val === state.mohsValue);
+        mohsReadout.textContent = state.mohsValue ? `${state.mohsValue} / 10` : "— / 10";
+        mohsName.textContent = obj ? obj.label : "Use + / − to pick your vibe";
+        mohsValid.textContent = state.mohsValue >= 1 ? "✓ Picked" : "Required";
+        mohsValid.classList.toggle("ok", state.mohsValue >= 1);
+      }
+
+      document.getElementById("year-minus").addEventListener("click", () => {
+        if (state.birthYear > CONFIG.stage4MinYear) {
+          state.birthYear -= 1;
+          Sound.tick();
+          refreshYear();
+        }
+      });
+      document.getElementById("year-plus").addEventListener("click", () => {
+        if (state.birthYear < CONFIG.stage4StartYear) {
+          state.birthYear += 1;
+          Sound.tick();
+          refreshYear();
+        }
+      });
+
+      // Tiny scrollbar click-to-select
+      document.getElementById("tiny-year-scroll").addEventListener("click", (e) => {
+        const y = Number(e.target?.dataset?.year);
+        if (y) {
+          state.birthYear = y;
+          Sound.tick();
+          refreshYear();
+          showToast(`Selected ${y} from the microscopic scrollbar!`, "good", "🔍");
+        }
+      });
+
+      // Tooltip toggle (works on hover AND click for mobile/keyboard!)
+      const tipBtn = document.getElementById("tip-btn");
+      tipBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.tooltipOpen = !state.tooltipOpen;
+        tipPopover.classList.toggle("open", state.tooltipOpen);
+      });
+      tipBtn.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") {
+          state.tooltipOpen = true;
+          tipPopover.classList.add("open");
+        }
+      });
+
+      // Keep popover open when clicking inside its box
+      tipPopover.addEventListener("click", (e) => e.stopPropagation());
+
+      // Easter egg: Jump to 2005!
+      document.getElementById("btn-easter-2005").addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.birthYear = CONFIG.stage4EasterEggYear;
+        state.usedEasterEgg = true;
+        state.tooltipOpen = false;
+        tipPopover.classList.remove("open");
+        Sound.secret();
+        refreshYear();
+        showToast(`UX Detective shortcut! Jumped straight to ${CONFIG.stage4EasterEggYear}!`, "good", "🕵️");
+        setInlineNote("s4-note", `✨ <strong>Nice eyes!</strong> Easter egg unlocked — skipped 21 painful clicks!`, "good");
+      });
+
+      // Mohs stepper
+      document.getElementById("mohs-minus").addEventListener("click", () => {
+        state.mohsValue = state.mohsValue <= 1 ? 10 : state.mohsValue - 1;
+        Sound.tick();
+        refreshMohs();
+      });
+      document.getElementById("mohs-plus").addEventListener("click", () => {
+        state.mohsValue = state.mohsValue >= 10 ? 1 : state.mohsValue + 1;
+        Sound.tick();
+        refreshMohs();
+      });
+
+      // Skip convenience trap
+      document.getElementById("s4-skip-trap").addEventListener("click", () => {
+        recordTrap("Skipped Age Check", { sound: "buzzer", bigShake: false });
+        showToast("Babies can't cancel ROCKSPA PRO™! +1 Gullibility.", "trap", "👶");
+        setInlineNote("s4-note", `👶 <strong>Nice try!</strong> Hint: check the tiny <strong>(?)</strong> tooltip next to Birth Year...`, "error");
+      });
+
+      // Submit verification
+      document.getElementById("s4-verify-btn").addEventListener("click", () => {
+        if (state.birthYear > CONFIG.stage4ValidMaxYear) {
+          Sound.buzzer();
+          triggerShake(false);
+          setInlineNote("s4-note", `🍼 According to us, you're only ${2026 - state.birthYear} years old. Set Birth Year to <strong>${CONFIG.stage4ValidMaxYear} or earlier</strong>! (Psst: check the <strong>?</strong> tooltip.)`, "error");
+          return;
+        }
+        if (state.mohsValue < 1) {
+          Sound.buzzer();
+          triggerShake(false);
+          setInlineNote("s4-note", `🪨 Please pick your Favorite Rock Hardness (1–10) first!`, "error");
+          return;
+        }
+        Sound.advance();
+        goToStage(5);
+      });
+    }
+
+    /* =========================================================================
+       STAGE 5: THE FINAL BOSS MODAL (Swapped colors + unstyled corner link)
+       ========================================================================= */
+    function renderStage5() {
+      // Keep a dramatic blurred stage behind the boss modal
+      appEl.innerHTML = `
+        <section class="stage-card" style="text-align:center; padding:56px 24px;">
+          <div class="stage-eyebrow">Stage 5 of 5 · Final Boss</div>
+          <h1 class="stage-title">Processing Final Cancellation...</h1>
+          <p class="stage-subtitle">Brace yourself. Our retention department just entered the arena.</p>
+        </section>
+      `;
+
+      state.bossCountdown = CONFIG.stage5CountdownStart;
+      Sound.bossSting();
+
+      modalRoot.innerHTML = `
+        <div class="boss-backdrop" role="dialog" aria-modal="true" aria-labelledby="boss-title">
+          <div id="boss-modal" class="boss-modal">
+            <button id="boss-x" class="boss-close" type="button" aria-label="Close modal (Warning: trap!)">×</button>
+
+            <div class="spinner-badge" aria-hidden="true">
+              <div class="spinner-badge-inner">😱</div>
+            </div>
+
+            <h2 id="boss-title" style="margin:0 0 8px; font-size:clamp(1.5rem,3vw,2.1rem); font-weight:900; letter-spacing:-0.03em;">
+              Are you SURE?
+            </h2>
+            <p style="margin:0 0 14px; color:var(--text-muted); font-size:15px; line-height:1.45;">
+              Your pet rock will immediately lose all <strong>${getCurrentPlan().name}</strong> privileges,
+              fluffy towels, and self-esteem.
+            </p>
+
+            <div id="boss-countdown" class="countdown-banner">
+              ⏳ Special Offer expires in 00:0${state.bossCountdown}
+            </div>
+
+            <div class="boss-actions">
+              <button id="boss-red-btn" class="btn btn-danger" type="button">
+                NO, DO NOT CANCEL (Stay Subscribed)
+              </button>
+              <button id="boss-green-btn" class="btn btn-success" type="button">
+                Cancel Cancellation (Keep Plan)
+              </button>
+            </div>
+
+            <div id="s5-note" class="feedback-note" style="text-align:left;"></div>
+
+            <button id="boss-real-cancel" class="boss-real-link" type="button">
+              Proceed to actually cancel for real this time
+            </button>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById("boss-modal");
+      const countdownEl = document.getElementById("boss-countdown");
+
+      function spinPanic() {
+        modal.classList.remove("panic-spin");
+        void modal.offsetWidth;
+        modal.classList.add("panic-spin");
+      }
+
+      // Hilarious infinite fake countdown loop
+      state.bossTimerId = setInterval(() => {
+        state.bossCountdown -= 1;
+        if (state.bossCountdown < 0) {
+          state.bossCountdown = CONFIG.stage5CountdownStart;
+          countdownEl.textContent = `😅 Jk extended! Expires in 00:0${state.bossCountdown}`;
+        } else {
+          countdownEl.textContent = `⏳ Special Offer expires in 00:0${state.bossCountdown}`;
+          Sound.countdownTick();
+        }
+      }, 1000);
+
+      document.getElementById("boss-red-btn").addEventListener("click", () => {
+        recordTrap("Final Boss Red Button", { sound: "buzzer", bigShake: true });
+        spinPanic();
+        showToast("Whew! You begged us NOT to cancel! +1 Gullibility.", "trap", "🔴");
+        setInlineNote("s5-note", `🔴 <strong>READ CAREFULLY!</strong> Red meant <em>Stay Subscribed</em>. Classic dark pattern!`, "error");
+      });
+
+      document.getElementById("boss-green-btn").addEventListener("click", () => {
+        recordTrap("Cancel Cancellation Trap", { sound: "chaChingThenBuzz", bigShake: true });
+        spinPanic();
+        showToast("Cancellation successfully CANCELED! Plan kept! +1 Gullibility.", "money", "🟢");
+        setInlineNote("s5-note", `🟢 <strong>DOUBLE NEGATIVE!</strong> You canceled your cancellation. Look in the corner...`, "error");
+      });
+
+      document.getElementById("boss-x").addEventListener("click", () => {
+        recordTrap("Boss Modal X Trap", { sound: "buzzer", bigShake: false, patienceDrop: 12 });
+        spinPanic();
+        showToast("Clicking × counts as agreeing to stay forever!", "trap", "✖️");
+        setInlineNote("s5-note", `✖️ Closing this modal automatically keeps your subscription!`, "error");
+      });
+
+      document.getElementById("boss-real-cancel").addEventListener("click", () => {
+        stopTimer();
+        cleanupTimersAndOverlays();
+        state.stage = 6;
+        updateHud();
+        Sound.fanfare();
+        launchConfetti();
+        renderVictory();
+      });
+    }
+
+    /* =========================================================================
+       VICTORY & "HALL OF SHAME" CERTIFICATE SCREEN
+       ========================================================================= */
+    function getRank(gullibility) {
+      return CONFIG.ranks.find(r => gullibility <= r.maxTraps) || CONFIG.ranks[CONFIG.ranks.length - 1];
+    }
+
+    function renderVictory() {
+      const rank = getRank(state.gullibility);
+      const timeStr = formatTime(state.elapsedMs);
+      const finalPlan = getCurrentPlan();
+      const trapEntries = Object.entries(state.trapLog);
+
+      const shameHtml = trapEntries.length > 0
+        ? trapEntries.map(([name, count]) => `<span class="shame-pill">🪤 ${name} ×${count}</span>`).join("")
+        : `<span class="shame-pill" style="background:#ecfdf5; border-color:#a7f3d0; color:#065f46;">✨ FLAWLESS! Zero traps triggered!</span>`;
+
+      const bonusBadge = state.usedEasterEgg
+        ? `<span class="shame-pill" style="background:#eff6ff; border-color:#93c5fd; color:#1e40af;">🕵️ Found 2005 Easter Egg!</span>`
+        : "";
+
+      appEl.innerHTML = `
+        <section class="certificate">
+          <div class="cert-ribbon">📜 Official Certificate of Survival · Hall of Shame</div>
+          <h1 class="cert-title">YOU ACTUALLY CANCELED! 🎉</h1>
+          <p style="margin:0; color:#57534e; font-size:16px;">
+            This certifies that one brave human escaped <strong>${finalPlan.name}</strong>
+            (${formatINR(finalPlan.price)}/month) with their dignity <em>mostly</em> intact.
+          </p>
+
+          <div class="cert-rank ${rank.badgeClass}">
+            <span style="font-size:1.3em;">${rank.emoji}</span>
+            <span>${rank.title}</span>
+          </div>
+
+          <div class="cert-stats">
+            <div class="stat-box">
+              <div class="stat-num">${timeStr}</div>
+              <div class="stat-label">⏱ Total Time</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" style="color:${state.gullibility === 0 ? "#059669" : "#dc2626"};">${state.gullibility}</div>
+              <div class="stat-label">🤡 Traps Fallen For</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">${state.patience}%</div>
+              <div class="stat-label">🧠 Patience Left</div>
+            </div>
+          </div>
+
+          <div class="shame-tags">
+            ${shameHtml}
+            ${bonusBadge}
+          </div>
+
+          <div class="cert-actions">
+            <button id="btn-play-again" class="btn btn-primary" type="button" style="padding:16px 30px; font-size:17px;">
+              🔄 PLAY AGAIN
+            </button>
+            <button id="btn-copy-score" class="btn btn-outline" type="button" style="padding:16px 24px; font-size:16px;">
+              📋 Copy Score
+            </button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById("btn-play-again").addEventListener("click", resetGame);
+
+      document.getElementById("btn-copy-score").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const shareText = [
+          `🪨 I survived "Cancel Your Free Trial (Good Luck)" — ROCKSPA PRO™!`,
+          `⏱ Time: ${timeStr}`,
+          `🤡 Traps Fallen For: ${state.gullibility}`,
+          `🏆 Rank: ${rank.emoji} ${rank.title}`,
+          `💸 Escaped Plan: ${finalPlan.name} (${formatINR(finalPlan.price)}/mo)`,
+          state.usedEasterEgg ? `🕵️ Bonus: Found the secret 2005 Easter Egg!` : "",
+        ].filter(Boolean).join("\n");
+
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareText);
+            copied = true;
+          }
+        } catch (_) {}
+
+        if (!copied) {
+          // Reliable fallback for file:// URLs or older browsers
+          const ta = document.createElement("textarea");
+          ta.value = shareText;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { copied = document.execCommand("copy"); } catch (_) {}
+          ta.remove();
+        }
+
+        btn.textContent = copied ? "✅ Copied! Paste in WhatsApp/Discord" : "⚠️ Select manually";
+        if (copied) {
+          Sound.secret();
+          showToast("Score copied! Go flex on the leaderboard!", "good", "📋");
+        }
+        setTimeout(() => { btn.textContent = "📋 Copy Score"; }, 2600);
+      });
+    }
+
+    /* =========================================================================
+       CONFETTI ENGINE (Canvas particles, zero external libraries)
+       ========================================================================= */
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#5b6cf9", "#10b981", "#f59e0b", "#ef4444", "#ec4899", "#06b6d4", "#8b5cf6"];
+      const particles = Array.from({ length: 150 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.45,
+        w: 7 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 6,
+        vy: 3 + Math.random() * 5.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1,
+      }));
+
+      let frames = 0;
+      function frame() {
+        frames += 1;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = 0;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08; // gentle gravity
+          p.rot += p.vrot;
+          if (frames > 110) p.life -= 0.015;
+          if (p.life > 0 && p.y < canvas.height + 40) {
+            alive += 1;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+        if (alive > 0 && frames < 240) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* =========================================================================
+       RESET & GLOBAL LISTENERS
+       ========================================================================= */
+    function resetGame() {
+      stopTimer();
+      cleanupTimersAndOverlays();
+      state = createInitialState();
+      timerEl.textContent = "00:00.000";
+      toastStack.innerHTML = "";
+      updateHud();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Start stopwatch on the very first interaction inside the game (ignoring Mute/Reset)
+    document.addEventListener("pointerdown", (e) => {
+      Sound.unlock();
+      if (e.target.closest("#btn-mute") || e.target.closest("#btn-quick-reset")) return;
+      startTimerIfNeeded();
+    }, true);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" || e.key === "Shift" || e.key === "Control" || e.key === "Alt" || e.key === "Meta") return;
+      if (e.target.closest && (e.target.closest("#btn-mute") || e.target.closest("#btn-quick-reset"))) return;
+      Sound.unlock();
+      startTimerIfNeeded();
+    }, true);
+
+    // Close Stage 4 tooltip when clicking elsewhere
+    document.addEventListener("click", () => {
+      if (state.stage === 4 && state.tooltipOpen) {
+        const pop = document.getElementById("tip-popover");
+        if (pop) {
+          state.tooltipOpen = false;
+          pop.classList.remove("open");
+        }
+      }
+    });
+
+    // Mute / Unmute toggle
+    document.getElementById("btn-mute").addEventListener("click", (e) => {
+      e.stopPropagation();
+      soundMuted = !soundMuted;
+      const btn = document.getElementById("btn-mute");
+      btn.classList.toggle("muted", soundMuted);
+      document.getElementById("mute-icon").textContent = soundMuted ? "🔇" : "🔊";
+      document.getElementById("mute-label").textContent = soundMuted ? "Muted" : "SFX On";
+    });
+
+    // Quick Reset button for live crowd handoffs
+    document.getElementById("btn-quick-reset").addEventListener("click", (e) => {
+      e.stopPropagation();
+      resetGame();
+    });
+
+    // Keep confetti canvas sized on window resize
+    window.addEventListener("resize", () => {
+      const canvas = document.getElementById("confetti-canvas");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // Initial boot
+    updateHud();
+    render();
+  </script>
+</body>
+</html>
